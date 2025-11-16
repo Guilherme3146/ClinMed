@@ -119,3 +119,21 @@
     @apply bg-background text-foreground;
   }
 }
+
+.rdp-nav_button_previous::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  mask: url("/icons/chevron-left.svg") no-repeat center;
+  background: currentColor;
+}
+
+.rdp-nav_button_next::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  mask: url("/icons/chevron-right.svg") no-repeat center;
+  background: currentColor;
+}
