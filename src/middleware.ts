@@ -18,6 +18,7 @@ export const config = {
     "/doctors",
     "/appointments",
     "/subscription",
-    "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
+    // Protege tudo EXCETO a rota de login (/authentication)
+    "/((?!authentication|api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
   ],
 };

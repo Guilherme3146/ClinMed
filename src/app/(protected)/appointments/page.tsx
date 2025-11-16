@@ -40,7 +40,7 @@ const AppointmentsPage = async () => {
   ]);
 
   return (
-    <WithAuthentication mustHaveClinic mustHavePlan>
+    <WithAuthentication mustHaveClinic >
       <PageContainer>
         <PageHeader>
           <PageHeaderContent>

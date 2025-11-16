@@ -1,7 +1,4 @@
-// Higher ORder Component
-// É um componente que recebe um componente e o renderiza
-// mas antes de renderizá-lo, executa alguma ação
-// ou, passa alguma prop extra pra esse componente
+// Higher Order Component para autenticação
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -10,25 +7,25 @@ import { auth } from "@/lib/auth";
 
 const WithAuthentication = async ({
   children,
-  mustHavePlan = false,
   mustHaveClinic = false,
 }: {
   children: React.ReactNode;
-  mustHavePlan?: boolean;
   mustHaveClinic?: boolean;
 }) => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
+
+  // 1. Usuário precisa estar logado
   if (!session?.user) {
     redirect("/authentication");
   }
-  if (mustHavePlan && !session.user.plan) {
-    redirect("/new-subscription");
-  }
+
+  // 2. Se a rota exige clínica mas o usuário não tem uma
   if (mustHaveClinic && !session.user.clinic) {
     redirect("/clinic-form");
   }
+
   return children;
 };
 
