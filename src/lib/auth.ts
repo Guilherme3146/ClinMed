@@ -10,6 +10,7 @@ import { usersTable, usersToClinicsTable } from "@/db/schema";
 const FIVE_MINUTES = 5 * 60;
 
 export const auth = betterAuth({
+  secret: process.env.BETTER_AUTH_SECRET as string,
   database: drizzleAdapter(db, {
     provider: "pg",
     usePlural: true,
@@ -90,3 +91,4 @@ export const auth = betterAuth({
     enabled: true,
   },
 });
+
