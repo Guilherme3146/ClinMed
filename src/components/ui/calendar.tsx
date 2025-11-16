@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+
 import { DayPicker } from "react-day-picker";
-import { cn } from "@/lib/utils";
+
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 function Calendar({
   className,
@@ -26,6 +28,7 @@ function Calendar({
         ),
 
         table: "w-full border-collapse",
+
         head_row: "",
         head_cell:
           "text-center text-xs text-muted-foreground h-8 w-8",
