@@ -2,7 +2,6 @@
 
 import {
   CalendarDays,
-  Gem,
   LayoutDashboard,
   LogOut,
   Stethoscope,

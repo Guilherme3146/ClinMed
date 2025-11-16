@@ -1,6 +1,7 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "./_components/app-sidebar";
 import WithAuthentication from "@/hocs/with-authentication";
+
+import { AppSidebar } from "./_components/app-sidebar";
 
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   return (
