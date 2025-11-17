@@ -290,6 +290,13 @@ const AddAppointmentForm = ({
                         date < new Date() || !isDateAvailable(date)
                       }
                       initialFocus
+                      modifiers={{
+                        past: (date) => date < new Date(),
+                      }}
+                      modifiersStyles={{
+                        past: { opacity: 0.5, color: 'hsl(var(--muted-foreground))' },
+                      }}
+                      className="calendar-fixed-layout"
                     />
                   </PopoverContent>
                 </Popover>

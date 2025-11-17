@@ -27,6 +27,7 @@ export function DatePicker({
     "to",
     parseAsIsoDate.withDefault(addMonths(new Date(), 1)),
   );
+
   const handleDateSelect = (dateRange: DateRange | undefined) => {
     if (dateRange?.from) {
       setFrom(dateRange.from, {
@@ -39,10 +40,12 @@ export function DatePicker({
       });
     }
   };
+
   const date = {
     from,
     to,
   };
+
   return (
     <div className={cn("grid gap-2", className)}>
       <Popover>
@@ -59,22 +62,18 @@ export function DatePicker({
             {date?.from ? (
               date.to ? (
                 <>
-                  {format(date.from, "LLL dd, y", {
-                    locale: ptBR,
-                  })}{" "}
-                  -{" "}
-                  {format(date.to, "LLL dd, y", {
-                    locale: ptBR,
-                  })}
+                  {format(date.from, "LLL dd, y", { locale: ptBR })} -{" "}
+                  {format(date.to, "LLL dd, y", { locale: ptBR })}
                 </>
               ) : (
                 format(date.from, "LLL dd, y")
               )
             ) : (
-              <span>Pick a date</span>
+              <span>Selecionar data</span>
             )}
           </Button>
         </PopoverTrigger>
+
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
             initialFocus
@@ -84,6 +83,13 @@ export function DatePicker({
             onSelect={handleDateSelect}
             numberOfMonths={2}
             locale={ptBR}
+            // Apenas os modifiers para opacidade - SEM CSS customizado
+            modifiers={{
+              past: (date) => date < new Date(),
+            }}
+            modifiersStyles={{
+              past: { opacity: 0.5, color: 'hsl(var(--muted-foreground))' },
+            }}
           />
         </PopoverContent>
       </Popover>

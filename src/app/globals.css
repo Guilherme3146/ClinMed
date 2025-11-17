@@ -120,20 +120,177 @@
   }
 }
 
-.rdp-nav_button_previous::before {
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  mask: url("/icons/chevron-left.svg") no-repeat center;
-  background: currentColor;
+/* ===== CORREÇÃO DEFINITIVA - DIAS DA SEMANA SEPARADOS ===== */
+
+/* ===== CORREÇÃO ULTRA ESPECÍFICA - SOBRESCREVER TUDO ===== */
+
+/* RESET COMPLETO do calendário */
+.rdp * {
+  box-sizing: border-box !important;
 }
 
-.rdp-nav_button_next::before {
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  mask: url("/icons/chevron-right.svg") no-repeat center;
-  background: currentColor;
+.rdp-month_caption {
+  margin-top: 10px;
+}
+
+/* FORÇAR dias da semana visíveis e separados */
+.rdp-weekdays {
+  display: table-row-group !important;
+  border: none !important;
+}
+
+.rdp-weekday {
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: hsl(var(--muted-foreground)) !important;
+  padding: 8px 0 !important;
+  border: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  display: table-cell !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* SOBRESCREVER QUALQUER OUTRO ESTILO */
+.rdp .rdp-weekday,
+[class*="rdp"] .rdp-weekday,
+body .rdp-weekday {
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  padding: 8px 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Layout da tabela - SOBRESCREVER TUDO */
+.rdp-month,
+.rdp-table,
+.rdp-month_grid {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 2px !important;
+}
+
+.rdp-head,
+.rdp-weekdays {
+  display: table-header-group !important;
+  visibility: visible !important;
+}
+
+.rdp-tbody {
+  display: table-row-group !important;
+}
+
+/* Células visíveis */
+.rdp-cell {
+  width: 30px !important;
+  height: 30px !important;
+  text-align: center !important;
+  padding: 2px !important;
+  border: none !important;
+  display: table-cell !important;
+  visibility: visible !important;
+}
+
+/* Botões dos dias */
+.rdp-day {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Estados - SOBRESCREVER TUDO */
+.rdp-day:hover:not(.rdp-day_outside):not([aria-disabled="true"]) {
+  background-color: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  border-color: hsl(var(--accent)) !important;
+}
+
+.rdp-day[aria-selected="true"] {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-color: hsl(var(--primary)) !important;
+}
+
+.rdp-day[aria-disabled="true"] {
+  opacity: 0.5 !important;
+  color: hsl(var(--muted-foreground)) !important;
+  cursor: not-allowed !important;
+  background: transparent !important;
+}
+
+.rdp-day_outside {
+  opacity: 0.3 !important;
+  color: hsl(var(--muted-foreground)) !important;
+  background: transparent !important;
+}
+
+/* GARANTIR que dias da semana fiquem visíveis SEMPRE */
+.rdp-weekday {
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: hsl(var(--muted-foreground)) !important;
+  padding: 8px 0 !important;
+  border: none !important;
+  display: table-cell !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Garantir que a tabela seja visível */
+.rdp-table {
+  display: table !important;
+  visibility: visible !important;
+}
+
+.rdp-weekdays {
+  display: table-header-group !important;
+  visibility: visible !important;
+}
+
+/* LIMITAR LARGURA DO CALENDÁRIO */
+.rdp-root {
+  max-width: 260px !important;
+  width: auto !important;
+}
+
+.rdp-months {
+  max-width: 100% !important;
+  width: auto !important;
+  flex-wrap: nowrap !important;
+}
+
+.rdp-month {
+  width: 260px !important;
+  min-width: 260px !important;
+  max-width: 260px !important;
+}
+
+/* Garantir que o Popover não fique muito largo */
+[data-radix-popper-content-wrapper] {
+  max-width: 260px !important;
 }
