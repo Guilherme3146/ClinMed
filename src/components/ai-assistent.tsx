@@ -313,32 +313,6 @@ export function AIAssistant({ clinicId }: AIAssistantProps) {
                         {result.aiAnalysis}
                       </p>
                     </div>
-
-                    {result.suggestedSlots.map((slot: any, index: number) => {
-                      const { date, time } = formatDateTime(slot.start);
-
-                      return (
-                        <div
-                          key={index}
-                          className="border p-4 rounded-lg cursor-pointer hover:bg-[#f0f0ff]"
-                          onClick={() => handleConfirmAppointment(slot)}
-                        >
-                          <p className="font-semibold">{date}</p>
-                          {/* 🚨 NOVO TEXTO: Cor principal #6141e6 (oklch) */}
-                          <p className="text-[#6141e6] font-medium">
-                            {time}
-                          </p>
-                          {index === 0 && (
-                            <span 
-                              // 🚨 NOVO FUNDO: Cor principal #6141e6 (oklch)
-                              className="text-xs bg-[#6141e6] text-white px-2 py-1 rounded-full"
-                            >
-                              Melhor opção
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
                   </div>
                 )}
               </div>
