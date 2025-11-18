@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+
 import { appointmentSchedulerAI } from "@/lib/ai/appointment-scheduler";
 
 export async function POST(request: NextRequest) {

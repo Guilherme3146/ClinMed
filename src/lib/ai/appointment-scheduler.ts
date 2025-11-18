@@ -1,7 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { and, eq, gte, lte } from "drizzle-orm";
+
 import { db } from "@/db";
 import { appointmentsTable, doctorsTable } from "@/db/schema";
-import { eq, and, gte, lte, between } from "drizzle-orm";
 
 // Inicializa o Gemini
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!);

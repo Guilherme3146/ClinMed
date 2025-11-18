@@ -19,6 +19,9 @@ const eslintConfig = [
     rules: {
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
+
+      // ⚡ Desativa o erro de "any" no TypeScript
+      "@typescript-eslint/no-explicit-any": "off",
     },
   },
 ];

@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import {
-  Sparkles,
-  X,
   Calendar,
-  User,
-  Stethoscope,
   Loader2,
+  Sparkles,
+  Stethoscope,
+  User,
+  X,
 } from "lucide-react";
+import { useEffect,useState } from "react";
 
 interface AIAssistantProps {
   clinicId: string;

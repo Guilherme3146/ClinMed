@@ -1,7 +1,8 @@
 // /app/api/appointments/confirm/route.ts
 
-import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache'; 
+import { NextResponse } from 'next/server';
+
 import { db } from '@/db'; // Seu cliente Drizzle
 import { appointmentsTable } from '@/db/schema'; // Sua tabela de agendamentos
 
