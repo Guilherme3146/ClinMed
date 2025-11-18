@@ -93,61 +93,6 @@ export function AIAssistant({ clinicId }: AIAssistantProps) {
     }
   };
 
-  const handleConfirmAppointment = async (slot: any) => {
-    const confirmed = confirm(
-      `Confirmar agendamento para ${new Date(slot.start).toLocaleString("pt-BR")} com o ID do paciente ${patientId} e do médico ${doctorId} ?`
-    );
-
-    if (confirmed) {
-        setLoading(true);
-        try {
-            // Chamada ao endpoint de confirmação
-            const response = await fetch("/api/appointments/confirm", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    clinicId: clinicId, 
-                    patientId: patientId,
-                    doctorId: doctorId,
-                    startTime: slot.start, 
-                    endTime: slot.end,     
-                }),
-            });
-
-            const data = await response.json();
-
-            if (data.success) {
-                alert("✅ Agendamento marcado com sucesso! A lista será atualizada.");
-                setIsOpen(false);
-                setResult(null); 
-            } else {
-                alert("❌ Erro ao marcar agendamento: " + (data.error || "Erro desconhecido."));
-            }
-
-        } catch (error) {
-            console.error("Erro na confirmação do agendamento:", error);
-            alert("Erro de rede. Não foi possível confirmar o agendamento.");
-        } finally {
-            setLoading(false);
-        }
-    }
-  };
-
-  const formatDateTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return {
-      date: date.toLocaleDateString("pt-BR", {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-      }),
-      time: date.toLocaleTimeString("pt-BR", {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-  };
-
   return (
     <>
       {/* Botão Flutuante */}
