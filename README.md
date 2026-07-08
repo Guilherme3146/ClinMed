@@ -56,7 +56,7 @@ geradas por IA.
 - NextSafeAction
 
 ### Back-end
-- Next.js API Routes
+- Node.js
 - Drizzle ORM
 - PostgreSQL (Neon)
 - Google Gemini AI
